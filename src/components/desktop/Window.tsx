@@ -53,6 +53,7 @@ export default function Window({ id, appMeta }: WindowProps) {
 							alt=""
 							width={16}
 							height={16}
+							draggable={false}
 						/>
 						<h1 id={`titlebar-${id}`}>{appMeta.name}</h1>
 					</div>
@@ -63,7 +64,7 @@ export default function Window({ id, appMeta }: WindowProps) {
 					</div>
 				</div>
 				<iframe
-					src="https://www.youtube.com/embed/dQw4w9WgXcQ"
+					src={appMeta.route}
 					title={appMeta.name}
 					className="w-full min-h-0 grow p-2"
 				/>

@@ -2,7 +2,7 @@ import AppContainer from "@/components/desktop/AppContainer";
 import WindowContainer from "@/components/desktop/WindowContainer";
 import Taskbar from "@/components/taskbar/Taskbar";
 
-export default function Home() {
+export default function Desktop() {
 	return (
 		<div className="font-mono flex flex-col w-full h-dvh overflow-hidden">
 			<main className="bg-light-blue grow min-h-0 w-full relative">
