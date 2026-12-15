@@ -1,7 +1,7 @@
 export default function Home() {
-  return (
-    <main>
-      <p>hey</p>
-    </main>
-  );
+	return (
+		<main>
+			<p>hey</p>
+		</main>
+	);
 }
