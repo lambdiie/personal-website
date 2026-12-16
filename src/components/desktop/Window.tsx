@@ -10,6 +10,8 @@ import { useWindowStore } from "@/store/window-store";
 export default function Window({ id, appMeta, zIndex }: WindowProps) {
 	const close = useWindowStore((state) => state.close);
 	const focus = useWindowStore((state) => state.focus);
+	const selected = useWindowStore((state) => state.selected);
+	const isSelected = selected === id;
 
 	// Toggle pointer events on elements that may interfere with dragging
 	const togglePointerEvents = useCallback((disable: boolean) => {
@@ -48,7 +50,7 @@ export default function Window({ id, appMeta, zIndex }: WindowProps) {
 				exit={{ opacity: 0, scale: 0.9 }}
 				transition={{ type: "spring", duration: 0.4 }}
 			>
-				<div className="flex items-center justify-between border-b-2 border-outline px-2 bg-dark-blue text-white p-2">
+				<div className="flex items-center justify-between border-b-2 border-outline bg-dark-blue text-white pl-2">
 					<div className="flex items-center gap-2">
 						<Image
 							className="[image-rendering:pixelated] shrink-0"
@@ -65,18 +67,28 @@ export default function Window({ id, appMeta, zIndex }: WindowProps) {
 					<div className="flex items-center gap-2">
 						<button
 							type="button"
-							className="cursor-pointer"
+							className="cursor-pointer p-2"
 							onClick={() => close(id)}
 						>
 							<X size={24} color="white" />
 						</button>
 					</div>
 				</div>
-				<iframe
-					src={appMeta.route}
-					title={appMeta.name}
-					className="w-full min-h-0 grow p-2"
-				/>
+				<div className="relative flex min-h-0 grow">
+					<iframe
+						src={appMeta.route}
+						title={appMeta.name}
+						className="w-full min-h-0 grow p-2"
+						onFocus={() => focus(id)}
+					/>
+					{!isSelected && (
+						<div
+							className="absolute inset-0"
+							onPointerDown={() => focus(id)}
+							aria-hidden="true"
+						/>
+					)}
+				</div>
 			</motion.div>
 		</Rnd>
 	);

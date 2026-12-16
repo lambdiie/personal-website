@@ -1,10 +1,11 @@
 import Image from "next/image";
+import RunningAppContainer from "@/components/taskbar/RunningAppContainer";
 import Button from "@/components/ui/Button";
 
 export default function Taskbar() {
 	return (
-		<div className="flex justify-between py-2 px-4">
-			<Button>
+		<div className="flex justify-between gap-2 items-center overflow-hidden py-2 px-4">
+			<Button className="shrink-0">
 				<Image
 					src={"/icons/racket.webp"}
 					alt={""}
@@ -14,7 +15,8 @@ export default function Taskbar() {
 				/>
 				<p>Start</p>
 			</Button>
-			<div className="flex gap-2">
+			<RunningAppContainer />
+			<div className="flex shrink-0 gap-2">
 				<Button>
 					<p>Date</p>
 				</Button>
