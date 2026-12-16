@@ -12,40 +12,51 @@ interface WindowStore {
 	// toggleMaximize(id: string): void;
 }
 
-export const useWindowStore = create<WindowStore>((set, get) => ({
-	windows: {},
-	order: [],
+export const useWindowStore = create<WindowStore>((set, get) => {
+	let topZ = 0;
 
-	open(app) {
-		const id = crypto.randomUUID();
-		const { windows, order } = get();
-		const appMeta = APPS[app];
+	return {
+		windows: {},
+		order: [],
 
-		set({
-			windows: {
-				...windows,
-				[id]: {
-					id,
-					appMeta,
+		open(app) {
+			const id = crypto.randomUUID();
+			const { windows, order } = get();
+			const appMeta = APPS[app];
+
+			set({
+				windows: {
+					...windows,
+					[id]: {
+						id,
+						appMeta,
+						zIndex: ++topZ,
+					},
 				},
-			},
-			order: [...order, id],
-		});
-	},
+				order: [...order, id],
+			});
+		},
 
-	close(id) {
-		const { windows, order } = get();
-		const updatedWindows = { ...windows };
-		delete updatedWindows[id];
-		set({
-			windows: updatedWindows,
-			order: order.filter((winId) => winId !== id),
-		});
-	},
+		close(id) {
+			const { windows, order } = get();
+			const updatedWindows = { ...windows };
+			delete updatedWindows[id];
+			set({
+				windows: updatedWindows,
+				order: order.filter((winId) => winId !== id),
+			});
+		},
 
-	focus(id) {
-		const { order } = get();
-		if (order[order.length - 1] === id) return;
-		set({ order: [...order.filter((w) => w !== id), id] });
-	},
-}));
+		focus(id) {
+			const { windows, order } = get();
+			if (!windows[id] || order[order.length - 1] === id) return;
+			set({
+				windows: {
+					...windows,
+					[id]: { ...windows[id], zIndex: ++topZ },
+				},
+				order: [...order.filter((w) => w !== id), id],
+			});
+		},
+	};
+});
