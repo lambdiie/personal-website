@@ -5,8 +5,9 @@
 
 	--color-light-blue: #bedcff;
 	--color-blue: #99c3ff;
+	--color-dark-blue: #2b5cff;
 
-	--color-outline: #0011ff;
+	--color-outline: #003cff;
 }
 
 /* @media (prefers-color-scheme: dark) {
