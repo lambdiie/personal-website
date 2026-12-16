@@ -8,7 +8,7 @@ export default function RunningApp({
 	id: string;
 	appMeta: AppMeta;
 }) {
-  const focus = useWindowStore((state) => state.focus);
+	const focus = useWindowStore((state) => state.focus);
 	const selected = useWindowStore((state) => state.selected);
 	const isSelected = selected === id;
 
@@ -16,8 +16,8 @@ export default function RunningApp({
 		<div
 			id={id}
 			className={`flex shrink-0 items-center gap-2 px-2 py-1 border-2 w-48 overflow-hidden border-outline rounded-md ${isSelected ? "bg-dark-blue text-white" : "bg-light-blue text-outline"}`}
-      onPointerDown={() => focus(id)}
-    >
+			onPointerDown={() => focus(id)}
+		>
 			<Image
 				className="[image-rendering:pixelated] shrink-0"
 				src={appMeta.icon}
