@@ -5,10 +5,12 @@ interface WindowStore {
 	windows: Record<string, WindowProps>;
 	order: string[];
 	selected: string | null;
+	isStartOpen: boolean;
 
 	open(app: AppId): void;
 	close(id: string): void;
 	focus(id: string): void;
+	setStartOpen(isOpen: boolean): void;
 	// minimize(id: string): void;
 	// toggleMaximize(id: string): void;
 }
@@ -20,6 +22,11 @@ export const useWindowStore = create<WindowStore>((set, get) => {
 		windows: {},
 		order: [],
 		selected: null,
+		isStartOpen: false,
+
+		setStartOpen(isOpen) {
+			set({ isStartOpen: isOpen });
+		},
 
 		open(app) {
 			const id = crypto.randomUUID();

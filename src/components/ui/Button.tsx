@@ -11,17 +11,23 @@ export default function Button({
 	className,
 	onClick,
 	size = "md",
+	"aria-expanded": ariaExpanded,
+	"aria-controls": ariaControls,
 }: {
 	children: React.ReactNode;
 	className?: string;
 	onClick?: () => void;
 	size?: ButtonSize;
+	"aria-expanded"?: boolean;
+	"aria-controls"?: string;
 }) {
 	return (
 		<button
 			type="button"
 			className={`flex items-center gap-2 bg-light-blue border-2 border-outline text-outline ${sizeClasses[size]} ${className || ""}`}
 			onClick={onClick}
+			aria-expanded={ariaExpanded}
+			aria-controls={ariaControls}
 		>
 			{children}
 		</button>

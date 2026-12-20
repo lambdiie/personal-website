@@ -36,3 +36,5 @@ export const APPS = {
 		singleton: true,
 	},
 } as const satisfies Record<AppId, AppMeta>;
+
+export const APP_LIST = Object.entries(APPS) as [AppId, AppMeta][];

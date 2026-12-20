@@ -16,6 +16,7 @@ export default function RunningApp({
 	return (
 		<motion.div
 			id={id}
+			role="button"
 			className={`flex shrink-0 items-center gap-2 px-2 py-1 border-2 overflow-hidden border-outline rounded-md ${isSelected ? "bg-dark-blue text-white" : "bg-light-blue text-outline"}`}
 			onPointerDown={() => focus(id)}
 			initial={{ width: 0 }}

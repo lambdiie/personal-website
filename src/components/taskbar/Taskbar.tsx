@@ -1,22 +1,12 @@
-import Image from "next/image";
 import RunningAppContainer from "@/components/taskbar/RunningAppContainer";
+import StartMenu from "@/components/taskbar/StartMenu";
 import Time from "@/components/taskbar/Time";
-import Button from "@/components/ui/Button";
 
 export default function Taskbar() {
 	return (
-		<div className="flex justify-between gap-2 items-center overflow-hidden py-2 px-4">
+		<div className="flex justify-between gap-2 items-center py-2 px-4">
 			{/* Start Button */}
-			<Button className="shrink-0">
-				<Image
-					src={"/icons/racket.webp"}
-					alt={""}
-					width={24}
-					height={24}
-					draggable={false}
-				/>
-				<p>Start</p>
-			</Button>
+			<StartMenu />
 
 			{/* Running Apps */}
 			<RunningAppContainer />
