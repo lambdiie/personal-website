@@ -1,3 +1,4 @@
+import * as motion from "motion/react-client";
 import Image from "next/image";
 import { useWindowStore } from "@/store/window-store";
 
@@ -13,10 +14,14 @@ export default function RunningApp({
 	const isSelected = selected === id;
 
 	return (
-		<div
+		<motion.div
 			id={id}
-			className={`flex shrink-0 items-center gap-2 px-2 py-1 border-2 w-48 overflow-hidden border-outline rounded-md ${isSelected ? "bg-dark-blue text-white" : "bg-light-blue text-outline"}`}
+			className={`flex shrink-0 items-center gap-2 px-2 py-1 border-2 overflow-hidden border-outline rounded-md ${isSelected ? "bg-dark-blue text-white" : "bg-light-blue text-outline"}`}
 			onPointerDown={() => focus(id)}
+			initial={{ width: 0 }}
+			animate={{ width: "12rem" }}
+			exit={{ width: 0 }}
+			transition={{ duration: 0.2 }}
 		>
 			<Image
 				className="[image-rendering:pixelated] shrink-0"
@@ -27,6 +32,6 @@ export default function RunningApp({
 				draggable={false}
 			/>
 			<h2>{appMeta.name}</h2>
-		</div>
+		</motion.div>
 	);
 }
