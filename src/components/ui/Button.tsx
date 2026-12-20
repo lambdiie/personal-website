@@ -11,17 +11,29 @@ export default function Button({
 	className,
 	onClick,
 	size = "md",
+	selected = false,
+	"aria-expanded": ariaExpanded,
+	"aria-controls": ariaControls,
 }: {
 	children: React.ReactNode;
 	className?: string;
 	onClick?: () => void;
 	size?: ButtonSize;
+	selected?: boolean;
+	"aria-expanded"?: boolean;
+	"aria-controls"?: string;
 }) {
+	const stateClasses = selected
+		? "bg-dark-blue text-white"
+		: "bg-light-blue text-outline";
+
 	return (
 		<button
 			type="button"
-			className={`flex items-center gap-2 bg-light-blue border-2 border-outline text-outline ${sizeClasses[size]} ${className || ""}`}
+			className={`flex shrink-0 items-center gap-2 border-2 border-outline ${stateClasses} ${sizeClasses[size]} ${className || ""}`}
 			onClick={onClick}
+			aria-expanded={ariaExpanded}
+			aria-controls={ariaControls}
 		>
 			{children}
 		</button>

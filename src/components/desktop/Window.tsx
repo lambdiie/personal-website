@@ -1,13 +1,14 @@
 "use client";
 
 import { X } from "lucide-react";
-import * as motion from "motion/react-client";
+import { motion, useIsPresent } from "motion/react";
 import Image from "next/image";
 import { useCallback } from "react";
 import { Rnd } from "react-rnd";
 import { useWindowStore } from "@/store/window-store";
 
 export default function Window({ id, appMeta, zIndex }: WindowProps) {
+	const isPresent = useIsPresent();
 	const close = useWindowStore((state) => state.close);
 	const focus = useWindowStore((state) => state.focus);
 	const selected = useWindowStore((state) => state.selected);
@@ -25,7 +26,7 @@ export default function Window({ id, appMeta, zIndex }: WindowProps) {
 
 	return (
 		<Rnd
-			style={{ zIndex }}
+			style={{ zIndex, pointerEvents: isPresent ? "auto" : "none" }}
 			default={{
 				x: appMeta.initialPosition.x,
 				y: appMeta.initialPosition.y,
