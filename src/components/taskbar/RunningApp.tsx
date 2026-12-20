@@ -28,8 +28,8 @@ export default function RunningApp({
 				className="[image-rendering:pixelated] shrink-0"
 				src={appMeta.icon}
 				alt=""
-				width={16}
-				height={16}
+				width={20}
+				height={20}
 				draggable={false}
 			/>
 			<h2>{appMeta.name}</h2>

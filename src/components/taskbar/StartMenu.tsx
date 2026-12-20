@@ -33,7 +33,7 @@ export default function StartMenu() {
 	return (
 		<div ref={containerRef} className="relative shrink-0">
 			<Button
-				className="shrink-0"
+				selected={isStartOpen}
 				onClick={() => setStartOpen(!isStartOpen)}
 				aria-expanded={isStartOpen}
 				aria-controls="start-menu"
@@ -41,8 +41,8 @@ export default function StartMenu() {
 				<Image
 					src="/icons/racket.webp"
 					alt=""
-					width={24}
-					height={24}
+					width={20}
+					height={20}
 					draggable={false}
 				/>
 				<p>Start</p>
@@ -59,7 +59,7 @@ export default function StartMenu() {
 						exit={{ height: 0 }}
 						transition={{ duration: 0.2 }}
 					>
-						<div className="h-full overflow-y-auto p-1">
+						<div className="h-full p-1">
 							{APP_LIST.map(([id, appMeta]) => (
 								<button
 									key={id}
@@ -75,8 +75,8 @@ export default function StartMenu() {
 										className="[image-rendering:pixelated] shrink-0"
 										src={appMeta.icon}
 										alt=""
-										width={24}
-										height={24}
+										width={20}
+										height={20}
 										draggable={false}
 									/>
 									<span>{appMeta.name}</span>
