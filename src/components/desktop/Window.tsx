@@ -79,7 +79,7 @@ export default function Window({ id, appMeta, zIndex }: WindowProps) {
 					<iframe
 						src={appMeta.route}
 						title={appMeta.name}
-						className="w-full min-h-0 grow p-2"
+						className="w-full min-h-0 grow"
 						onFocus={() => focus(id)}
 					/>
 					{!isSelected && (

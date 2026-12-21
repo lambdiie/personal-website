@@ -4,7 +4,7 @@ import Taskbar from "@/components/taskbar/Taskbar";
 
 export default function Desktop() {
 	return (
-		<div className="font-mono flex flex-col w-full h-dvh overflow-hidden">
+		<div className="font-pixel flex flex-col w-full h-dvh overflow-hidden">
 			<main className="bg-light-blue grow min-h-0 w-full relative">
 				<WindowContainer />
 				<AppContainer />

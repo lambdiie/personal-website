@@ -1,11 +1,13 @@
 @import "tailwindcss";
 
 @theme inline {
-	--font-mono: var(--font-vt323);
+	--font-pixel: var(--font-vt323);
+	--font-pop: var(--font-mochiy-pop-one);
+	--font-fredoka: var(--font-fredoka);
 
 	--color-light-blue: #bedcff;
 	--color-blue: #99c3ff;
-	--color-dark-blue: #2b5cff;
+	--color-dark-blue: #4671ff;
 
 	--color-outline: #003cff;
 }
