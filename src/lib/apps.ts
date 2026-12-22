@@ -11,9 +11,9 @@ export const APPS = {
 	projects: {
 		name: "Projects",
 		icon: "/icons/github.webp",
-		route: "https://www.youtube.com/embed/dQw4w9WgXcQ",
+		route: "/projects",
 		initialPosition: { x: 100, y: 100 },
-		initialSize: { w: 560, h: 420 },
+		initialSize: { w: 960, h: 540 },
 		type: "iframe",
 		singleton: true,
 	},
