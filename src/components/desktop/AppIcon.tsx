@@ -26,6 +26,7 @@ export default function AppIcon({
 				width={64}
 				height={64}
 				draggable={false}
+				className="[image-rendering:pixelated]"
 				preload
 			/>
 			<p className="font-pixel text-center">{name}</p>

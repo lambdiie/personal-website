@@ -44,6 +44,7 @@ export default function StartMenu() {
 					width={20}
 					height={20}
 					draggable={false}
+					className="[image-rendering:pixelated] shrink-0"
 				/>
 				<p>Start</p>
 			</Button>

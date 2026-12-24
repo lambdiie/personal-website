@@ -1,6 +1,6 @@
+import * as motion from "motion/react-client";
 import Image from "next/image";
 import Link from "next/link";
-import * as motion from "motion/react-client";
 
 type ProjectCardProps = {
 	title: string;
@@ -22,7 +22,7 @@ export default function ProjectCard({
 	return (
 		<motion.div
 			className="rounded-lg p-4 w-64 flex flex-col gap-2"
-			initial={{ opacity: 0, y: 20 }}
+			initial={{ opacity: 0, y: 15 }}
 			whileInView={{ opacity: 1, y: 0 }}
 			viewport={{ once: true }}
 			transition={{ duration: 0.3 }}
