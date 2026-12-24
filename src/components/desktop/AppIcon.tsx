@@ -17,7 +17,7 @@ export default function AppIcon({
 	return (
 		<button
 			type="button"
-			className="flex flex-col items-center gap-2 w-18 my-2 mx-4 text-lg text-outline"
+			className="flex flex-col items-center gap-2 w-18 my-2 mx-4 text-lg text-outline cursor-pointer hover:scale-105 transition-transform"
 			onClick={() => open(id)}
 		>
 			<Image

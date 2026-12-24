@@ -4,6 +4,8 @@ declare module "*.mdx" {
 		description: string;
 		tags: string[];
 		github?: string;
+		link?: string;
+		image?: string;
 		featured?: boolean;
 	};
 }

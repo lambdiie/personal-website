@@ -2,7 +2,7 @@
 
 @theme inline {
 	--font-pixel: var(--font-vt323);
-	--font-pop: var(--font-mochiy-pop-one);
+	--font-mochiy: var(--font-mochiy-pop-one);
 	--font-fredoka: var(--font-fredoka);
 
 	--color-light-blue: #bedcff;
