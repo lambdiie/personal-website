@@ -17,11 +17,19 @@ export default function AppIcon({
 	return (
 		<button
 			type="button"
-			className="flex flex-col items-center gap-2 w-18 my-2 mx-4 text-lg text-outline"
+			className="flex flex-col items-center gap-2 w-18 my-2 mx-4 text-lg text-outline cursor-pointer hover:scale-105 transition-transform"
 			onClick={() => open(id)}
 		>
-			<Image src={img} alt={name} width={64} height={64} draggable={false} />
-			<p className="font-mono text-center">{name}</p>
+			<Image
+				src={img}
+				alt={name}
+				width={64}
+				height={64}
+				draggable={false}
+				className="[image-rendering:pixelated]"
+				preload
+			/>
+			<p className="font-pixel text-center">{name}</p>
 		</button>
 	);
 }

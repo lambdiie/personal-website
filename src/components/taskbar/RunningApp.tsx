@@ -14,11 +14,11 @@ export default function RunningApp({
 	const isSelected = selected === id;
 
 	return (
-		<motion.div
+		<motion.button
 			id={id}
-			role="button"
+			type="button"
 			className={`flex shrink-0 items-center gap-2 px-2 py-1 border-2 overflow-hidden border-outline rounded-md ${isSelected ? "bg-dark-blue text-white" : "bg-light-blue text-outline"}`}
-			onPointerDown={() => focus(id)}
+			onClick={() => focus(id)}
 			initial={{ width: 0 }}
 			animate={{ width: "12rem" }}
 			exit={{ width: 0 }}
@@ -33,6 +33,6 @@ export default function RunningApp({
 				draggable={false}
 			/>
 			<h2>{appMeta.name}</h2>
-		</motion.div>
+		</motion.button>
 	);
 }
