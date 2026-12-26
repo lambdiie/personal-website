@@ -28,15 +28,20 @@ export default function ProjectCard({
 			transition={{ duration: 0.3 }}
 		>
 			{/* Image */}
-			<div className="w-full flex items-center justify-center aspect-video relative">
+			<Link
+				href={link || github || "#"}
+				target="_blank"
+				rel="noopener noreferrer"
+				className="w-full flex items-center justify-center aspect-video relative rounded-lg border-2 border-outline hover:scale-103 transition-transform duration-300"
+			>
 				<Image
 					src={image ?? "/projects/default.webp"}
 					alt={title}
 					draggable={false}
-					className="object-cover rounded-lg border-2 border-outline"
+					className="object-cover"
 					fill
 				/>
-			</div>
+			</Link>
 
 			{/* Header */}
 			<div className="flex justify-between items-center gap-2">
@@ -47,7 +52,7 @@ export default function ProjectCard({
 							href={github}
 							target="_blank"
 							rel="noopener noreferrer"
-							className="cursor-pointer hover:scale-105 transition-transform"
+							className="cursor-pointer hover:scale-110 transition-transform"
 						>
 							<Image
 								src={"/icons/github.webp"}
@@ -64,7 +69,7 @@ export default function ProjectCard({
 							href={link}
 							target="_blank"
 							rel="noopener noreferrer"
-							className="cursor-pointer hover:scale-105 transition-transform"
+							className="cursor-pointer hover:scale-110 transition-transform"
 						>
 							<Image
 								src={"/icons/links.webp"}
