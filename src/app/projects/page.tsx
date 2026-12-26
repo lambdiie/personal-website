@@ -8,7 +8,7 @@ export default function Projects() {
 			<div className="flex flex-wrap gap-6">
 				{projects.map((project) => (
 					<ProjectCard
-						key={project.slug}
+						key={project.title}
 						title={project.title}
 						description={project.description}
 						tags={project.tags}
