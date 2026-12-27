@@ -29,9 +29,18 @@ export const useWindowStore = create<WindowStore>((set, get) => {
 		},
 
 		open(app) {
-			const id = crypto.randomUUID();
-			const { windows, order } = get();
+			const { windows, order, focus } = get();
 			const appMeta = APPS[app];
+			const existingWindow = Object.values(windows).find(
+				(window) => window.appMeta.name === appMeta.name,
+			);
+
+			if (existingWindow) {
+				focus(existingWindow.id);
+				return;
+			}
+
+			const id = crypto.randomUUID();
 
 			set({
 				windows: {

@@ -1,12 +1,11 @@
 export const APPS = {
 	home: {
 		name: "Home",
-		icon: "/icons/racket.webp",
+		icon: "/icons/racket-chan.webp",
 		route: "/home",
 		initialPosition: { x: 350, y: 50 },
 		initialSize: { w: 960, h: 540 },
-		type: "inline",
-		singleton: true,
+		type: "iframe",
 	},
 	projects: {
 		name: "Projects",
@@ -15,7 +14,6 @@ export const APPS = {
 		initialPosition: { x: 100, y: 100 },
 		initialSize: { w: 960, h: 540 },
 		type: "iframe",
-		singleton: true,
 	},
 	videos: {
 		name: "Videos",
@@ -24,7 +22,6 @@ export const APPS = {
 		initialPosition: { x: 100, y: 100 },
 		initialSize: { w: 560, h: 420 },
 		type: "iframe",
-		singleton: true,
 	},
 	art: {
 		name: "Art",
@@ -33,7 +30,6 @@ export const APPS = {
 		initialPosition: { x: 100, y: 100 },
 		initialSize: { w: 560, h: 420 },
 		type: "iframe",
-		singleton: true,
 	},
 } as const satisfies Record<AppId, AppMeta>;
 

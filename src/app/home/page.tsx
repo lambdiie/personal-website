@@ -1,4 +1,5 @@
 import Image from "next/image";
+import Link from "next/link";
 
 export default function Home() {
 	return (
@@ -10,6 +11,47 @@ export default function Home() {
 					<span className="text-blue-600">diie</span>
 				</h1>
 				<p>developer • artist • editor</p>
+				<div className="flex gap-2 mt-4 *:hover:scale-110 *:transition-transform">
+					<Link
+						href="https://github.com/lambdiie"
+						target="_blank"
+						rel="noopener noreferrer"
+					>
+						<Image
+							src="/icons/github.webp"
+							alt="GitHub"
+							width={32}
+							height={32}
+							draggable={false}
+						/>
+					</Link>
+					<Link
+						href="https://x.com/lambdiie"
+						target="_blank"
+						rel="noopener noreferrer"
+					>
+						<Image
+							src="/icons/x.webp"
+							alt="X"
+							width={32}
+							height={32}
+							draggable={false}
+						/>
+					</Link>
+					<Link
+						href="https://www.youtube.com/@lambdiie"
+						target="_blank"
+						rel="noopener noreferrer"
+					>
+						<Image
+							src="/icons/youtube.webp"
+							alt="YouTube"
+							width={32}
+							height={32}
+							draggable={false}
+						/>
+					</Link>
+				</div>
 			</section>
 		</main>
 	);

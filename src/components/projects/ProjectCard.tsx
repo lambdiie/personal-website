@@ -22,10 +22,10 @@ export default function ProjectCard({
 	return (
 		<motion.div
 			className="rounded-lg p-4 w-64 flex flex-col gap-2"
-			initial={{ opacity: 0, y: 15 }}
-			whileInView={{ opacity: 1, y: 0 }}
-			viewport={{ once: true }}
-			transition={{ duration: 0.3 }}
+			variants={{
+				hidden: { opacity: 0, y: 15 },
+				visible: { opacity: 1, y: 0, transition: { duration: 0.3 } },
+			}}
 		>
 			{/* Image */}
 			<Link
@@ -45,7 +45,7 @@ export default function ProjectCard({
 
 			{/* Header */}
 			<div className="flex justify-between items-center gap-2">
-				<h2 className="text-xl font-bold">{title}</h2>
+				<h2 className="text-2xl font-bold">{title}</h2>
 				<div className="flex gap-2">
 					{github ? (
 						<Link

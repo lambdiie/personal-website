@@ -1,16 +1,10 @@
 import type { Metadata } from "next";
-import { Fredoka, Mochiy_Pop_One, VT323 } from "next/font/google";
+import { Fredoka, VT323 } from "next/font/google";
 import "./globals.css";
 
 const vt323 = VT323({
 	weight: "400",
 	variable: "--font-vt323",
-	subsets: ["latin"],
-});
-
-const mochiyPopOne = Mochiy_Pop_One({
-	weight: "400",
-	variable: "--font-mochiy-pop-one",
 	subsets: ["latin"],
 });
 
@@ -35,9 +29,7 @@ export default function RootLayout({
 			<head>
 				<link rel="icon" type="image/x-icon" href="/favicon.ico" />
 			</head>
-			<body
-				className={`${vt323.variable} ${mochiyPopOne.variable} ${fredoka.variable} antialiased`}
-			>
+			<body className={`${vt323.variable} ${fredoka.variable} antialiased`}>
 				{children}
 			</body>
 		</html>
