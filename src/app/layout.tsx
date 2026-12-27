@@ -29,9 +29,7 @@ export default function RootLayout({
 			<head>
 				<link rel="icon" type="image/x-icon" href="/favicon.ico" />
 			</head>
-			<body
-				className={`${vt323.variable} ${fredoka.variable} antialiased`}
-			>
+			<body className={`${vt323.variable} ${fredoka.variable} antialiased`}>
 				{children}
 			</body>
 		</html>
