@@ -45,7 +45,7 @@ export default function ProjectCard({
 
 			{/* Header */}
 			<div className="flex justify-between items-center gap-2">
-				<h2 className="text-xl font-bold">{title}</h2>
+				<h2 className="text-2xl font-bold">{title}</h2>
 				<div className="flex gap-2">
 					{github ? (
 						<Link

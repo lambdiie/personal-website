@@ -4,7 +4,7 @@ import { projects } from "@/lib/projects";
 
 export default function Projects() {
 	return (
-		<main className="font-fredoka bg-white p-8 min-h-dvh">
+		<main className="font-pixel bg-white p-8 min-h-dvh">
 			<motion.div
 				className="flex flex-wrap gap-6"
 				initial="hidden"
