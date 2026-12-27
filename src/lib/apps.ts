@@ -1,7 +1,7 @@
 export const APPS = {
 	home: {
 		name: "Home",
-		icon: "/icons/racket.webp",
+		icon: "/icons/racket-chan.webp",
 		route: "/home",
 		initialPosition: { x: 350, y: 50 },
 		initialSize: { w: 960, h: 540 },

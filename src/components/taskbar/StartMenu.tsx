@@ -39,7 +39,7 @@ export default function StartMenu() {
 				aria-controls="start-menu"
 			>
 				<Image
-					src="/icons/racket.webp"
+					src="/icons/racket-chan.webp"
 					alt=""
 					width={20}
 					height={20}
