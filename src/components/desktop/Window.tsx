@@ -33,8 +33,19 @@ export default function Window({ id, appMeta, zIndex }: WindowProps) {
 				width: appMeta.initialSize.w,
 				height: appMeta.initialSize.h,
 			}}
-			minWidth={100}
-			minheight={100}
+			resizeHandleStyles={{
+				top: { cursor: 'ns-resize' },
+				bottom: { cursor: 'ns-resize' },
+				left: { cursor: 'ew-resize' },
+				right: { cursor: 'ew-resize' },
+				topLeft: { cursor: 'nwse-resize' },
+				bottomRight: { cursor: 'nwse-resize' },
+				topRight: { cursor: 'nesw-resize' },
+				bottomLeft: { cursor: 'nesw-resize' },
+			}}
+			minWidth={300}
+			minHeight={100}
+			cancel=".window-close-button"
 			onDragStart={() => togglePointerEvents(true)}
 			onDragStop={() => togglePointerEvents(false)}
 			onResizeStart={() => togglePointerEvents(true)}
@@ -68,7 +79,7 @@ export default function Window({ id, appMeta, zIndex }: WindowProps) {
 					<div className="flex items-center gap-2">
 						<button
 							type="button"
-							className="cursor-pointer p-2"
+							className="cursor-pointer p-2 window-close-button"
 							onClick={() => close(id)}
 						>
 							<X size={24} color="white" />
