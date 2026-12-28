@@ -9,7 +9,7 @@ export default function Desktop() {
 				<WindowContainer />
 				<AppContainer />
 			</main>
-			<footer className="bg-blue shrink-0 border-t-2 border-t-outline w-full">
+			<footer className="bg-blue shrink-0 border-t-2 border-t-outline w-full z-50">
 				<Taskbar />
 			</footer>
 		</div>

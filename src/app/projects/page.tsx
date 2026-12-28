@@ -6,7 +6,7 @@ export default function Projects() {
 	return (
 		<main className="font-pixel bg-white p-8 min-h-dvh">
 			<motion.div
-				className="flex flex-wrap gap-6"
+				className="flex flex-wrap gap-6 justify-center"
 				initial="hidden"
 				whileInView="visible"
 				viewport={{ once: true }}

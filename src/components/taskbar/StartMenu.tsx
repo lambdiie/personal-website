@@ -54,7 +54,7 @@ export default function StartMenu() {
 						id="start-menu"
 						role="menu"
 						aria-label="Start Menu"
-						className="absolute bottom-full left-0 mb-2 w-48 overflow-hidden rounded-md border-2 border-outline bg-blue z-50"
+						className="absolute bottom-full left-0 mb-2 w-48 overflow-hidden rounded-md border-2 border-outline bg-blue"
 						initial={{ height: 0 }}
 						animate={{ height: "12rem" }}
 						exit={{ height: 0 }}
