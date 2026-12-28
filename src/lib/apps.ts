@@ -1,35 +1,35 @@
+import ComingSoon from "@/components/apps/ComingSoon";
+import Home from "@/components/apps/Home";
+import Projects from "@/components/apps/Projects";
+
 export const APPS = {
 	home: {
 		name: "Home",
 		icon: "/icons/racket-chan.webp",
-		route: "/home",
+		component: Home,
 		initialPosition: { x: 350, y: 50 },
 		initialSize: { w: 960, h: 540 },
-		type: "iframe",
 	},
 	projects: {
 		name: "Projects",
 		icon: "/icons/github.webp",
-		route: "/projects",
+		component: Projects,
 		initialPosition: { x: 100, y: 100 },
 		initialSize: { w: 960, h: 540 },
-		type: "iframe",
 	},
 	videos: {
 		name: "Videos",
 		icon: "/icons/youtube.webp",
-		route: "/videos",
+		component: ComingSoon,
 		initialPosition: { x: 200, y: 200 },
 		initialSize: { w: 960, h: 540 },
-		type: "iframe",
 	},
 	art: {
 		name: "Art",
 		icon: "/icons/instagram.webp",
-		route: "/art",
+		component: ComingSoon,
 		initialPosition: { x: 500, y: 150 },
 		initialSize: { w: 960, h: 540 },
-		type: "iframe",
 	},
 } as const satisfies Record<AppId, AppMeta>;
 

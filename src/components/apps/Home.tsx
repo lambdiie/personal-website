@@ -3,8 +3,8 @@ import Link from "next/link";
 
 export default function Home() {
 	return (
-		<main className="font-fredoka bg-white">
-			<section className="w-dvw h-dvh flex flex-col items-center justify-center">
+		<div className="font-fredoka bg-white w-full h-full">
+			<section className="w-full h-full flex flex-col items-center justify-center">
 				<Image
 					src="/lambwave.gif"
 					alt=""
@@ -72,6 +72,6 @@ export default function Home() {
 					</Link>
 				</div>
 			</section>
-		</main>
+		</div>
 	);
 }

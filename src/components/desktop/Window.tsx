@@ -3,13 +3,14 @@
 import { X } from "lucide-react";
 import { motion, useIsPresent } from "motion/react";
 import Image from "next/image";
-import { useCallback, useEffect, useRef } from "react";
+import { useEffect, useRef } from "react";
 import { Rnd } from "react-rnd";
 import { useWindowStore } from "@/store/window-store";
 
 export default function Window({ id, appMeta, zIndex }: WindowProps) {
 	const windowRef = useRef<Rnd>(null);
 	const isPresent = useIsPresent();
+	const AppComponent = appMeta.component;
 	const close = useWindowStore((state) => state.close);
 	const focus = useWindowStore((state) => state.focus);
 	const selected = useWindowStore((state) => state.selected);
@@ -17,41 +18,31 @@ export default function Window({ id, appMeta, zIndex }: WindowProps) {
 
 	// Fit the window to the parent container on mount and when the parent resizes
 	useEffect(() => {
-    const rnd = windowRef.current;
-    const element = rnd?.getSelfElement();
-    const parent = element?.parentElement;
+		const rnd = windowRef.current;
+		const element = rnd?.getSelfElement();
+		const parent = element?.parentElement;
 
-    if (!rnd || !element || !parent) return;
+		if (!rnd || !element || !parent) return;
 
-    const fitToParent = () => {
-        const maxWidth = parent.clientWidth;
-        const maxHeight = parent.clientHeight;
-        const width = Math.min(element.offsetWidth, maxWidth);
-        const height = Math.min(element.offsetHeight, maxHeight);
-        const { x, y } = rnd.getDraggablePosition();
+		const fitToParent = () => {
+			const maxWidth = parent.clientWidth;
+			const maxHeight = parent.clientHeight;
+			const width = Math.min(element.offsetWidth, maxWidth);
+			const height = Math.min(element.offsetHeight, maxHeight);
+			const { x, y } = rnd.getDraggablePosition();
 
-        rnd.updateSize({ width, height });
-        rnd.updatePosition({
-            x: Math.max(0, Math.min(x, maxWidth - width)),
-            y: Math.max(0, Math.min(y, maxHeight - height)),
-        });
-    };
+			rnd.updateSize({ width, height });
+			rnd.updatePosition({
+				x: Math.max(0, Math.min(x, maxWidth - width)),
+				y: Math.max(0, Math.min(y, maxHeight - height)),
+			});
+		};
 
-    const observer = new ResizeObserver(fitToParent);
-    observer.observe(parent);
-    fitToParent();
+		const observer = new ResizeObserver(fitToParent);
+		observer.observe(parent);
+		fitToParent();
 
-    return () => observer.disconnect();
-}, []);
-
-	// Toggle pointer events on elements that may interfere with dragging
-	const togglePointerEvents = useCallback((disable: boolean) => {
-		const elements = document.querySelectorAll<HTMLElement>(
-			"iframe, object, embed",
-		);
-		elements.forEach((el) => {
-			el.style.pointerEvents = disable ? "none" : "auto";
-		});
+		return () => observer.disconnect();
 	}, []);
 
 	return (
@@ -78,10 +69,6 @@ export default function Window({ id, appMeta, zIndex }: WindowProps) {
 			minWidth={300}
 			minHeight={100}
 			cancel=".window-close-button"
-			onDragStart={() => togglePointerEvents(true)}
-			onDragStop={() => togglePointerEvents(false)}
-			onResizeStart={() => togglePointerEvents(true)}
-			onResizeStop={() => togglePointerEvents(false)}
 			onPointerDown={() => focus(id)}
 		>
 			<motion.div
@@ -118,13 +105,8 @@ export default function Window({ id, appMeta, zIndex }: WindowProps) {
 						</button>
 					</div>
 				</div>
-				<div className="relative flex min-h-0 grow">
-					<iframe
-						src={appMeta.route}
-						title={appMeta.name}
-						className="w-full min-h-0 grow"
-						onFocus={() => focus(id)}
-					/>
+				<div className="relative min-h-0 grow w-full overflow-auto">
+					<AppComponent />
 					{!isSelected && (
 						<div
 							className="absolute inset-0"
