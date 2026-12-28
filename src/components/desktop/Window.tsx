@@ -68,7 +68,7 @@ export default function Window({ id, appMeta, zIndex }: WindowProps) {
 			bounds="parent"
 			minWidth={300}
 			minHeight={100}
-			cancel=".window-close-button"
+			cancel=".non-draggable"
 			onPointerDown={() => focus(id)}
 		>
 			<motion.div
@@ -98,14 +98,14 @@ export default function Window({ id, appMeta, zIndex }: WindowProps) {
 					<div className="flex items-center gap-2">
 						<button
 							type="button"
-							className="cursor-pointer p-2 window-close-button"
+							className="cursor-pointer p-2 non-draggable"
 							onClick={() => close(id)}
 						>
 							<X size={24} color="white" />
 						</button>
 					</div>
 				</div>
-				<div className="relative min-h-0 grow w-full overflow-auto">
+				<div className="relative min-h-0 grow w-full overflow-auto non-draggable cursor-default">
 					<AppComponent />
 					{!isSelected && (
 						<div
