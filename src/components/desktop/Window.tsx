@@ -34,14 +34,14 @@ export default function Window({ id, appMeta, zIndex }: WindowProps) {
 				height: appMeta.initialSize.h,
 			}}
 			resizeHandleStyles={{
-				top: { cursor: 'ns-resize' },
-				bottom: { cursor: 'ns-resize' },
-				left: { cursor: 'ew-resize' },
-				right: { cursor: 'ew-resize' },
-				topLeft: { cursor: 'nwse-resize' },
-				bottomRight: { cursor: 'nwse-resize' },
-				topRight: { cursor: 'nesw-resize' },
-				bottomLeft: { cursor: 'nesw-resize' },
+				top: { cursor: "ns-resize" },
+				bottom: { cursor: "ns-resize" },
+				left: { cursor: "ew-resize" },
+				right: { cursor: "ew-resize" },
+				topLeft: { cursor: "nwse-resize" },
+				bottomRight: { cursor: "nwse-resize" },
+				topRight: { cursor: "nesw-resize" },
+				bottomLeft: { cursor: "nesw-resize" },
 			}}
 			minWidth={300}
 			minHeight={100}
