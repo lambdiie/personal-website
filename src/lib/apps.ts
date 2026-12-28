@@ -18,17 +18,17 @@ export const APPS = {
 	videos: {
 		name: "Videos",
 		icon: "/icons/youtube.webp",
-		route: "https://www.youtube.com/embed/dQw4w9WgXcQ",
-		initialPosition: { x: 100, y: 100 },
-		initialSize: { w: 560, h: 420 },
+		route: "/videos",
+		initialPosition: { x: 200, y: 200 },
+		initialSize: { w: 960, h: 540 },
 		type: "iframe",
 	},
 	art: {
 		name: "Art",
 		icon: "/icons/instagram.webp",
-		route: "https://www.youtube.com/embed/dQw4w9WgXcQ",
-		initialPosition: { x: 100, y: 100 },
-		initialSize: { w: 560, h: 420 },
+		route: "/art",
+		initialPosition: { x: 500, y: 150 },
+		initialSize: { w: 960, h: 540 },
 		type: "iframe",
 	},
 } as const satisfies Record<AppId, AppMeta>;

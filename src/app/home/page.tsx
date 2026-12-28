@@ -26,6 +26,19 @@ export default function Home() {
 						/>
 					</Link>
 					<Link
+						href="https://www.youtube.com/@lambdiie"
+						target="_blank"
+						rel="noopener noreferrer"
+					>
+						<Image
+							src="/icons/youtube.webp"
+							alt="YouTube"
+							width={32}
+							height={32}
+							draggable={false}
+						/>
+					</Link>
+					<Link
 						href="https://x.com/lambdiie"
 						target="_blank"
 						rel="noopener noreferrer"
@@ -39,13 +52,13 @@ export default function Home() {
 						/>
 					</Link>
 					<Link
-						href="https://www.youtube.com/@lambdiie"
+						href="https://instagram.com/lambdiie"
 						target="_blank"
 						rel="noopener noreferrer"
 					>
 						<Image
-							src="/icons/youtube.webp"
-							alt="YouTube"
+							src="/icons/instagram.webp"
+							alt="Instagram"
 							width={32}
 							height={32}
 							draggable={false}
