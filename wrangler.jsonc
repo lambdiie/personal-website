@@ -3,10 +3,7 @@
 	"main": ".open-next/worker.js",
 	"name": "lambdiie",
 	"compatibility_date": "2026-12-23",
-	"compatibility_flags": [
-		"nodejs_compat",
-		"global_fetch_strictly_public"
-	],
+	"compatibility_flags": ["nodejs_compat", "global_fetch_strictly_public"],
 	"assets": {
 		"directory": ".open-next/assets",
 		"binding": "ASSETS"
@@ -19,9 +16,9 @@
 			"service": "lambdiie"
 		}
 	],
-	"images": {
-		// Enable image optimization
-		// see https://opennext.js.org/cloudflare/howtos/image
-		"binding": "IMAGES"
-	}
+	// "images": {
+	// 	// Enable image optimization
+	// 	// see https://opennext.js.org/cloudflare/howtos/image
+	// 	"binding": "IMAGES"
+	// }
 }
