@@ -1,4 +1,4 @@
-type AppId = "home" | "projects" | "videos" | "art";
+type AppId = "home" | "projects" | "videos" | "art" | "doodleboard";
 
 interface AppMeta {
 	name: string;

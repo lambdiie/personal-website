@@ -1,6 +1,7 @@
 import ComingSoon from "@/components/apps/ComingSoon";
 import Home from "@/components/apps/Home";
 import Projects from "@/components/apps/Projects";
+import CanvasDraw from "@/components/doodleboard/CanvasDraw";
 
 export const APPS = {
 	home: {
@@ -28,6 +29,13 @@ export const APPS = {
 		name: "Art",
 		icon: "/icons/instagram.webp",
 		component: ComingSoon,
+		initialPosition: { x: 500, y: 150 },
+		initialSize: { w: 960, h: 540 },
+	},
+	doodleboard: {
+		name: "Doodleboard",
+		icon: "/icons/links.webp",
+		component: CanvasDraw,
 		initialPosition: { x: 500, y: 150 },
 		initialSize: { w: 960, h: 540 },
 	},

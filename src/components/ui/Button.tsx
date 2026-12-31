@@ -23,9 +23,7 @@ export default function Button({
 	"aria-expanded"?: boolean;
 	"aria-controls"?: string;
 }) {
-	const stateClasses = selected
-		? "bg-dark-blue text-white"
-		: "bg-light-blue text-outline";
+	const stateClasses = selected ? "selected" : "deselected";
 
 	return (
 		<button
