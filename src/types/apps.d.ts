@@ -8,3 +8,5 @@ interface AppMeta {
 	initialSize: { w: number; h: number };
 	singleton?: boolean; // reuse existing window instead of opening another
 }
+
+type Tool = "pen" | "eraser" | "fill";

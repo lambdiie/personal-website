@@ -1,9 +1,9 @@
 "use client";
 
-import { Eraser, PaintBucket, Pen } from "lucide-react";
+import { Eraser, PaintBucket, Pen, Redo, Undo } from "lucide-react";
 import { useEffect, useRef, useState } from "react";
-
-type Tool = "pen" | "eraser" | "fill";
+import useCanvasKeyPress from "@/components/doodleboard/canvas-key-press";
+import { useCanvasHistory } from "@/components/doodleboard/history";
 
 export default function CanvasDraw() {
 	const canvasRef = useRef<HTMLCanvasElement | null>(null);
@@ -11,9 +11,12 @@ export default function CanvasDraw() {
 	const [color, setColor] = useState("#000000");
 	const [isDrawing, setIsDrawing] = useState(false);
 
+	const { save, undo, redo } = useCanvasHistory(canvasRef, 50);
+	useCanvasKeyPress({ undo, redo, setTool });
+
 	useEffect(() => {
 		const canvas = canvasRef.current;
-		const ctx = canvas?.getContext("2d");
+		const ctx = canvas?.getContext("2d", { willReadFrequently: true }); // History and fill have many getImageData operations
 		if (canvas && ctx) {
 			ctx.fillStyle = "#ffffff";
 			ctx.fillRect(0, 0, canvas.width, canvas.height);
@@ -33,6 +36,7 @@ export default function CanvasDraw() {
 		const ctx = canvas?.getContext("2d");
 		if (!canvas || !ctx) return;
 
+		save();
 		const { x, y } = getPos(e);
 
 		// if (tool === 'fill') {
@@ -63,20 +67,40 @@ export default function CanvasDraw() {
 
 	return (
 		<div className="flex">
-			<div className="flex flex-col gap-2 my-2 items-center">
-				<ToolButton currentTool={tool} buttonTool="pen" setTool={setTool}>
+			<div className="flex flex-col gap-2 m-2 items-center">
+				<ToolButton
+					currentTool={tool}
+					buttonTool="pen"
+					onClick={() => setTool("pen")}
+				>
 					<Pen size={16} className="w-4 h-4" />
 				</ToolButton>
-				<ToolButton currentTool={tool} buttonTool="eraser" setTool={setTool}>
+				<ToolButton
+					currentTool={tool}
+					buttonTool="eraser"
+					onClick={() => setTool("eraser")}
+				>
 					<Eraser size={16} className="w-4 h-4" />
 				</ToolButton>
-				<ToolButton currentTool={tool} buttonTool="fill" setTool={setTool}>
+				<ToolButton
+					currentTool={tool}
+					buttonTool="fill"
+					onClick={() => setTool("fill")}
+				>
 					<PaintBucket size={16} className="w-4 h-4" />
+				</ToolButton>
+				<ToolButton onClick={() => undo()}>
+					<Undo size={16} className="w-4 h-4" />
+				</ToolButton>
+				<ToolButton onClick={() => redo()}>
+					<Redo size={16} className="w-4 h-4" />
 				</ToolButton>
 				<input
 					type="color"
 					value={color}
 					onChange={(e) => setColor(e.target.value)}
+					className="w-8 h-8 p-0 border-outline border rounded-full cursor-pointer [&::-webkit-color-swatch]:border-none [&::-moz-color-swatch]:border-none"
+					style={{ backgroundColor: color }}
 				/>
 			</div>
 			<canvas
@@ -96,19 +120,19 @@ export default function CanvasDraw() {
 function ToolButton({
 	currentTool,
 	buttonTool,
-	setTool,
+	onClick,
 	children,
 }: {
-	currentTool: Tool;
-	buttonTool: Tool;
-	setTool: (tool: Tool) => void;
+	currentTool?: Tool;
+	buttonTool?: Tool;
+	onClick: (e: React.MouseEvent<HTMLButtonElement>) => void;
 	children: React.ReactNode;
 }) {
 	return (
 		<button
 			type="button"
-			onClick={() => setTool(buttonTool)}
-			className={`p-2 border border-outline ${currentTool === buttonTool ? "selected" : "deselected"}`}
+			onClick={onClick}
+			className={`p-2 border border-outline cursor-pointer ${currentTool && buttonTool && currentTool === buttonTool ? "selected" : "deselected"}`}
 		>
 			{children}
 		</button>
