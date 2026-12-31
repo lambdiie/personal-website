@@ -8,8 +8,6 @@ export function useCanvasHistory(
 		past: [],
 		future: [],
 	});
-	const [canUndo, setCanUndo] = useState(false);
-	const [canRedo, setCanRedo] = useState(false);
 	const limit = Math.max(1, Math.floor(maxHistory));
 
 	const save = useCallback(() => {
@@ -22,8 +20,6 @@ export function useCanvasHistory(
 		if (past.length > limit) past.shift();
 
 		history.current.future = [];
-		setCanUndo(past.length > 0);
-		setCanRedo(false);
 	}, [canvasRef, limit]);
 
 	const undo = useCallback(() => {
@@ -36,8 +32,6 @@ export function useCanvasHistory(
 			context.getImageData(0, 0, canvas.width, canvas.height),
 		);
 		context.putImageData(previous, 0, 0);
-		setCanUndo(history.current.past.length > 0);
-		setCanRedo(true);
 	}, [canvasRef]);
 
 	const redo = useCallback(() => {
@@ -50,9 +44,7 @@ export function useCanvasHistory(
 			context.getImageData(0, 0, canvas.width, canvas.height),
 		);
 		context.putImageData(next, 0, 0);
-		setCanUndo(true);
-		setCanRedo(history.current.future.length > 0);
 	}, [canvasRef]);
 
-	return { save, undo, redo, canUndo, canRedo };
+	return { save, undo, redo };
 }

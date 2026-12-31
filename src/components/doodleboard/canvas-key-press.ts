@@ -10,8 +10,17 @@ export default function useCanvasKeyPress({
 	setTool: (tool: Tool) => void;
 }) {
 	useEffect(() => {
-		const handleKeyDown = (event: KeyboardEvent) => {
-			const target = event.target;
+		const shortcuts: Record<string, () => void> = {
+			"mod+z": undo,
+			"mod+shift+z": redo,
+			"mod+y": redo,
+			b: () => setTool("pen"),
+			e: () => setTool("eraser"),
+			f: () => setTool("fill"),
+		};
+
+		const handleKeyDown = (e: KeyboardEvent) => {
+			const target = e.target;
 			if (
 				target instanceof HTMLElement &&
 				(target.isContentEditable || target.matches("input, textarea, select"))
@@ -19,24 +28,20 @@ export default function useCanvasKeyPress({
 				return;
 			}
 
-			const modifierPressed = event.ctrlKey || event.metaKey;
+			const modifierPressed = e.ctrlKey || e.metaKey;
 
-			event.preventDefault();
-			if (modifierPressed && event.key.toLowerCase() === "z") {
-				if (event.shiftKey) {
-					redo(); // Ctrl/Cmd+Shift+Z
-				} else {
-					undo(); // Ctrl/Cmd+Z
-				}
-			} else if (modifierPressed && event.key.toLowerCase() === "y") {
-				redo();
-			} else if (event.key.toLowerCase() === "b") {
-				setTool("pen");
-			} else if (event.key.toLowerCase() === "e") {
-				setTool("eraser");
-			} else if (event.key.toLowerCase() === "f") {
-				setTool("fill");
-			}
+			const key = e.key.toLowerCase();
+			const shortcut = modifierPressed
+				? key === "z" && e.shiftKey
+					? "mod+shift+z"
+					: `mod+${key}`
+				: key;
+
+			const action = shortcuts[shortcut];
+			if (!action) return;
+
+			e.preventDefault();
+			action();
 		};
 
 		window.addEventListener("keydown", handleKeyDown);
