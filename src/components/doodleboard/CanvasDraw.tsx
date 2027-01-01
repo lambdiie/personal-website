@@ -1,6 +1,7 @@
 "use client";
 
 import { Eraser, PaintBucket, Pen, Redo, Trash2, Undo } from "lucide-react";
+import FloodFill from "q-floodfill";
 import { useEffect, useRef, useState } from "react";
 import useCanvasKeyPress from "@/components/doodleboard/canvas-key-press";
 import { useCanvasHistory } from "@/components/doodleboard/history";
@@ -45,13 +46,13 @@ export default function CanvasDraw() {
 		save();
 		const { x, y } = getPos(e);
 
-		// if (tool === 'fill') {
-		//   const imgData = ctx.getImageData(0, 0, canvas.width, canvas.height);
-		//   const floodFill = new FloodFill(imgData);
-		//   floodFill.fill(color, x, y, 25); // 25 = color tolerance for anti-aliased edges
-		//   ctx.putImageData(floodFill.imageData, 0, 0);
-		//   return;
-		// }
+		if (tool === "fill") {
+			const imgData = ctx.getImageData(0, 0, canvas.width, canvas.height);
+			const floodFill = new FloodFill(imgData);
+			floodFill.fill(color, x, y, 0);
+			ctx.putImageData(floodFill.imageData, 0, 0);
+			return;
+		}
 
 		setIsDrawing(true);
 		ctx.beginPath();
