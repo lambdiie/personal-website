@@ -5,6 +5,7 @@ import FloodFill from "q-floodfill";
 import { useEffect, useRef, useState } from "react";
 import useCanvasKeyPress from "@/components/doodleboard/canvas-key-press";
 import { useCanvasHistory } from "@/components/doodleboard/history";
+import Button from "@/components/ui/Button";
 
 export default function CanvasDraw() {
 	const canvasRef = useRef<HTMLCanvasElement | null>(null);
@@ -83,8 +84,18 @@ export default function CanvasDraw() {
 		ctx.fillRect(0, 0, canvas.width, canvas.height);
 	};
 
+	const downloadCanvas = () => {
+		const canvas = canvasRef.current;
+		if (!canvas) return;
+
+		const link = document.createElement("a");
+		link.download = "doodle.png";
+		link.href = canvas.toDataURL("image/png");
+		link.click();
+	};
+
 	return (
-		<div className="flex items-center justify-center w-full h-full">
+		<div className="flex items-center justify-center w-full h-full text-outline">
 			<div className="flex flex-col gap-2 m-2 items-center">
 				<ToolButton
 					currentTool={tool}
@@ -159,6 +170,15 @@ export default function CanvasDraw() {
 					onPointerUp={() => setIsDrawing(false)}
 					onPointerLeave={() => setIsDrawing(false)}
 				/>
+				<div className="flex gap-2 mt-2">
+					<input
+						type="text"
+						placeholder="Enter your username"
+						className="border-2 border-outline rounded-md px-2 w-full bg-light-blue"
+					/>
+					<Button onClick={downloadCanvas}>Download</Button>
+					<Button onClick={downloadCanvas}>Submit</Button>
+				</div>
 			</div>
 		</div>
 	);
@@ -185,7 +205,7 @@ function ToolButton({
 			onClick={onClick}
 			aria-label={ariaLabel}
 			disabled={disabled}
-			className={`p-2 border border-outline ${disabled ? "cursor-not-allowed opacity-50" : "cursor-pointer"} ${currentTool && buttonTool && currentTool === buttonTool ? "selected" : "deselected"}`}
+			className={`p-2 border border-outline ${disabled ? "cursor-not-allowed opacity-50" : "hover:selected"} ${currentTool && buttonTool && currentTool === buttonTool ? "selected" : "deselected"}`}
 		>
 			{children}
 		</button>

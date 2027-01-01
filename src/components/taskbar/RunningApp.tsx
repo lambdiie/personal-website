@@ -17,7 +17,7 @@ export default function RunningApp({
 		<motion.button
 			id={id}
 			type="button"
-			className={`flex shrink-0 items-center gap-2 px-2 py-1 border-2 overflow-hidden border-outline rounded-md ${isSelected ? "selected" : "deselected"}`}
+			className={`flex shrink-0 items-center gap-2 px-2 py-1 border-2 overflow-hidden border-outline rounded-md hover:selected ${isSelected ? "selected" : "deselected"}`}
 			onClick={() => focus(id)}
 			initial={{ width: 0 }}
 			animate={{ width: "12rem" }}

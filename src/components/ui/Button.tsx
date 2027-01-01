@@ -28,7 +28,7 @@ export default function Button({
 	return (
 		<button
 			type="button"
-			className={`flex shrink-0 items-center gap-2 border-2 border-outline ${stateClasses} ${sizeClasses[size]} ${className || ""}`}
+			className={`flex shrink-0 items-center gap-2 border-2 border-outline hover:selected ${stateClasses} ${sizeClasses[size]} ${className || ""}`}
 			onClick={onClick}
 			aria-expanded={ariaExpanded}
 			aria-controls={ariaControls}
