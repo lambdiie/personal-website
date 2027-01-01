@@ -36,8 +36,8 @@ export const APPS = {
 		name: "Doodleboard",
 		icon: "/icons/links.webp",
 		component: CanvasDraw,
-		initialPosition: { x: 500, y: 150 },
-		initialSize: { w: 960, h: 540 },
+		initialPosition: { x: 500, y: 50 },
+		initialSize: { w: 800, h: 650 },
 	},
 } as const satisfies Record<AppId, AppMeta>;
 

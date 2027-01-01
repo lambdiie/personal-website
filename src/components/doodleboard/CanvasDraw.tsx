@@ -1,6 +1,6 @@
 "use client";
 
-import { Eraser, PaintBucket, Pen, Redo, Undo } from "lucide-react";
+import { Eraser, PaintBucket, Pen, Redo, Trash2, Undo } from "lucide-react";
 import { useEffect, useRef, useState } from "react";
 import useCanvasKeyPress from "@/components/doodleboard/canvas-key-press";
 import { useCanvasHistory } from "@/components/doodleboard/history";
@@ -9,9 +9,13 @@ export default function CanvasDraw() {
 	const canvasRef = useRef<HTMLCanvasElement | null>(null);
 	const [tool, setTool] = useState<Tool>("pen");
 	const [color, setColor] = useState("#000000");
+	const [brushSize, setBrushSize] = useState(10);
 	const [isDrawing, setIsDrawing] = useState(false);
 
-	const { save, undo, redo } = useCanvasHistory(canvasRef, 50);
+	const { save, undo, redo, canUndo, canRedo } = useCanvasHistory(
+		canvasRef,
+		50,
+	);
 	useCanvasKeyPress({ undo, redo, setTool });
 
 	useEffect(() => {
@@ -25,9 +29,11 @@ export default function CanvasDraw() {
 
 	const getPos = (e: React.PointerEvent<HTMLCanvasElement>) => {
 		const rect = e.currentTarget.getBoundingClientRect();
+		const scaleX = e.currentTarget.width / rect.width;
+		const scaleY = e.currentTarget.height / rect.height;
 		return {
-			x: Math.floor(e.clientX - rect.left),
-			y: Math.floor(e.clientY - rect.top),
+			x: Math.floor((e.clientX - rect.left) * scaleX),
+			y: Math.floor((e.clientY - rect.top) * scaleY),
 		};
 	};
 
@@ -59,19 +65,31 @@ export default function CanvasDraw() {
 
 		const { x, y } = getPos(e);
 		ctx.lineCap = "round";
-		ctx.lineWidth = 4;
+		ctx.lineJoin = "round";
+		ctx.lineWidth = brushSize;
 		ctx.strokeStyle = tool === "eraser" ? "#ffffff" : color;
 		ctx.lineTo(x, y);
 		ctx.stroke();
 	};
 
+	const handleClearCanvas = () => {
+		const canvas = canvasRef.current;
+		const ctx = canvas?.getContext("2d");
+		if (!canvas || !ctx) return;
+
+		save();
+		ctx.fillStyle = "#ffffff";
+		ctx.fillRect(0, 0, canvas.width, canvas.height);
+	};
+
 	return (
-		<div className="flex">
+		<div className="flex items-center justify-center w-full h-full">
 			<div className="flex flex-col gap-2 m-2 items-center">
 				<ToolButton
 					currentTool={tool}
 					buttonTool="pen"
 					onClick={() => setTool("pen")}
+					ariaLabel="Select pen tool"
 				>
 					<Pen size={16} className="w-4 h-4" />
 				</ToolButton>
@@ -79,6 +97,7 @@ export default function CanvasDraw() {
 					currentTool={tool}
 					buttonTool="eraser"
 					onClick={() => setTool("eraser")}
+					ariaLabel="Select eraser tool"
 				>
 					<Eraser size={16} className="w-4 h-4" />
 				</ToolButton>
@@ -86,13 +105,14 @@ export default function CanvasDraw() {
 					currentTool={tool}
 					buttonTool="fill"
 					onClick={() => setTool("fill")}
+					ariaLabel="Select fill tool"
 				>
 					<PaintBucket size={16} className="w-4 h-4" />
 				</ToolButton>
-				<ToolButton onClick={() => undo()}>
+				<ToolButton onClick={() => undo()} ariaLabel="Undo" disabled={!canUndo}>
 					<Undo size={16} className="w-4 h-4" />
 				</ToolButton>
-				<ToolButton onClick={() => redo()}>
+				<ToolButton onClick={() => redo()} ariaLabel="Redo" disabled={!canRedo}>
 					<Redo size={16} className="w-4 h-4" />
 				</ToolButton>
 				<input
@@ -103,16 +123,42 @@ export default function CanvasDraw() {
 					style={{ backgroundColor: color }}
 				/>
 			</div>
-			<canvas
-				ref={canvasRef}
-				width={500}
-				height={500}
-				className="border border-gray-300 touch-none"
-				onPointerDown={handlePointerDown}
-				onPointerMove={handlePointerMove}
-				onPointerUp={() => setIsDrawing(false)}
-				onPointerLeave={() => setIsDrawing(false)}
-			/>
+			<div className="flex flex-col">
+				<div className="flex justify-between items-center gap-2">
+					<div className="w-64">
+						<label
+							htmlFor="brush-size"
+							className="flex justify-between text-sm"
+						>
+							Size <span>{brushSize}px</span>
+						</label>
+						<input
+							id="brush-size"
+							type="range"
+							min={1}
+							max={50}
+							step={1}
+							value={brushSize}
+							onChange={(e) => setBrushSize(Number(e.target.value))}
+							aria-label="Brush size"
+							className="w-full"
+						/>
+					</div>
+					<ToolButton onClick={handleClearCanvas} ariaLabel="Clear canvas">
+						<Trash2 size={16} className="w-4 h-4" />
+					</ToolButton>
+				</div>
+				<canvas
+					ref={canvasRef}
+					width={1000}
+					height={1000}
+					className="w-125 h-125 border-2 border-outline touch-none"
+					onPointerDown={handlePointerDown}
+					onPointerMove={handlePointerMove}
+					onPointerUp={() => setIsDrawing(false)}
+					onPointerLeave={() => setIsDrawing(false)}
+				/>
+			</div>
 		</div>
 	);
 }
@@ -122,17 +168,23 @@ function ToolButton({
 	buttonTool,
 	onClick,
 	children,
+	ariaLabel,
+	disabled,
 }: {
 	currentTool?: Tool;
 	buttonTool?: Tool;
 	onClick: (e: React.MouseEvent<HTMLButtonElement>) => void;
 	children: React.ReactNode;
+	ariaLabel?: string;
+	disabled?: boolean;
 }) {
 	return (
 		<button
 			type="button"
 			onClick={onClick}
-			className={`p-2 border border-outline cursor-pointer ${currentTool && buttonTool && currentTool === buttonTool ? "selected" : "deselected"}`}
+			aria-label={ariaLabel}
+			disabled={disabled}
+			className={`p-2 border border-outline ${disabled ? "cursor-not-allowed opacity-50" : "cursor-pointer"} ${currentTool && buttonTool && currentTool === buttonTool ? "selected" : "deselected"}`}
 		>
 			{children}
 		</button>
