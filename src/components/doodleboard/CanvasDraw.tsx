@@ -9,10 +9,11 @@ import Button from "@/components/ui/Button";
 
 export default function CanvasDraw() {
 	const canvasRef = useRef<HTMLCanvasElement | null>(null);
-	const [tool, setTool] = useState<Tool>("pen");
+	const [tool, setTool] = useState<CanvasTool>("pen");
 	const [color, setColor] = useState("#000000");
 	const [brushSize, setBrushSize] = useState(10);
 	const [isDrawing, setIsDrawing] = useState(false);
+	const [username, setUsername] = useState("");
 
 	const { save, undo, redo, canUndo, canRedo } = useCanvasHistory(
 		canvasRef,
@@ -93,6 +94,36 @@ export default function CanvasDraw() {
 		link.href = canvas.toDataURL("image/png");
 		link.click();
 	};
+
+	async function submitCanvas() {
+		const canvas = canvasRef.current;
+		if (!canvas) return;
+
+		canvas.toBlob(
+			async (blob) => {
+				if (!blob) return;
+
+				const formData = new FormData();
+				formData.append("image_data", blob);
+				formData.append("username", username);
+
+				try {
+					const response = await fetch("/api/doodleboard", {
+						method: "POST",
+						body: formData,
+					});
+					if (!response.ok) {
+						const body = await response.text();
+						throw new Error(`HTTP ${response.status}: ${body}`);
+					}
+				} catch (error) {
+					console.error("Error submitting canvas:", error);
+				}
+			},
+			"image/webp",
+			0.8,
+		);
+	}
 
 	return (
 		<div className="flex items-center justify-center w-full h-full text-outline">
@@ -175,9 +206,11 @@ export default function CanvasDraw() {
 						type="text"
 						placeholder="Enter your username"
 						className="border-2 border-outline rounded-md px-2 w-full bg-light-blue"
+						value={username}
+						onChange={(e) => setUsername(e.target.value)}
 					/>
 					<Button onClick={downloadCanvas}>Download</Button>
-					<Button onClick={downloadCanvas}>Submit</Button>
+					<Button onClick={submitCanvas}>Submit</Button>
 				</div>
 			</div>
 		</div>
@@ -192,8 +225,8 @@ function ToolButton({
 	ariaLabel,
 	disabled,
 }: {
-	currentTool?: Tool;
-	buttonTool?: Tool;
+	currentTool?: CanvasTool;
+	buttonTool?: CanvasTool;
 	onClick: (e: React.MouseEvent<HTMLButtonElement>) => void;
 	children: React.ReactNode;
 	ariaLabel?: string;

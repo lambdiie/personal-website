@@ -7,7 +7,7 @@ export default function useCanvasKeyPress({
 }: {
 	undo: () => void;
 	redo: () => void;
-	setTool: (tool: Tool) => void;
+	setTool: (tool: CanvasTool) => void;
 }) {
 	useEffect(() => {
 		const shortcuts: Record<string, () => void> = {

@@ -9,4 +9,4 @@ interface AppMeta {
 	singleton?: boolean; // reuse existing window instead of opening another
 }
 
-type Tool = "pen" | "eraser" | "fill";
+type CanvasTool = "pen" | "eraser" | "fill";

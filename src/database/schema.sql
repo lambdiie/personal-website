@@ -1,0 +1,7 @@
+DROP TABLE IF EXISTS Doodleboard;
+CREATE TABLE Doodleboard (
+    id INTEGER PRIMARY KEY,
+    username VARCHAR(255) NOT NULL,
+    image_data BLOB NOT NULL,
+    created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP
+);
