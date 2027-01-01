@@ -34,7 +34,7 @@ export const APPS = {
 	},
 	doodleboard: {
 		name: "Doodleboard",
-		icon: "/icons/links.webp",
+		icon: "/icons/notepad.webp",
 		component: CanvasDraw,
 		initialPosition: { x: 500, y: 50 },
 		initialSize: { w: 800, h: 650 },
