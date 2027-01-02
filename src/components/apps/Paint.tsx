@@ -1,6 +1,6 @@
 "use client";
 
-import { Eraser, PaintBucket, Pen, Redo, Trash2, Undo } from "lucide-react";
+import { Download, Eraser, PaintBucket, Pen, Redo, Trash2, Undo } from "lucide-react";
 import FloodFill from "q-floodfill";
 import { useEffect, useRef, useState } from "react";
 import useCanvasKeyPress from "@/components/doodleboard/canvas-key-press";
@@ -99,6 +99,11 @@ export default function Paint() {
 		const canvas = canvasRef.current;
 		if (!canvas) return;
 
+		if (!username.trim()) {
+			alert("Please enter a username before submitting.");
+			return;
+		}
+
 		canvas.toBlob(
 			async (blob) => {
 				if (!blob) return;
@@ -117,7 +122,10 @@ export default function Paint() {
 						throw new Error(`HTTP ${response.status}: ${body}`);
 					}
 				} catch (error) {
-					console.error("Error submitting canvas:", error);
+					console.error("Error submitting canvas: ", error);
+					alert("There was an error submitting your doodle. Please try again.");
+				} finally {
+					alert("Your doodle has been submitted for review! Check back later to see if it has been approved.");
 				}
 			},
 			"image/webp",
@@ -157,6 +165,9 @@ export default function Paint() {
 				</ToolButton>
 				<ToolButton onClick={() => redo()} ariaLabel="Redo" disabled={!canRedo}>
 					<Redo size={16} className="w-4 h-4" />
+				</ToolButton>
+				<ToolButton onClick={downloadCanvas} ariaLabel="Download">
+					<Download size={16} className="w-4 h-4" />
 				</ToolButton>
 				<input
 					type="color"
@@ -209,7 +220,6 @@ export default function Paint() {
 						value={username}
 						onChange={(e) => setUsername(e.target.value)}
 					/>
-					<Button onClick={downloadCanvas}>Download</Button>
 					<Button onClick={submitCanvas}>Submit</Button>
 				</div>
 			</div>

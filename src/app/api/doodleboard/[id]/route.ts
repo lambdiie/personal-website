@@ -17,7 +17,8 @@ export async function GET(
 			.bind(id)
 			.first<{ image_data: ArrayBuffer }>();
 
-		if (!row?.image_data) return NextResponse.json({ error: "Image not found" }, { status: 404 });
+		if (!row?.image_data)
+			return NextResponse.json({ error: "Image not found" }, { status: 404 });
 
 		const bytes = new Uint8Array(row.image_data);
 		return new NextResponse(bytes, {

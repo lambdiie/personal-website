@@ -19,9 +19,7 @@ export default function ProjectCard({
 	image,
 }: ProjectCardProps) {
 	return (
-		<div
-			className="rounded-lg p-4 w-64 flex flex-col gap-2"
-		>
+		<div className="rounded-lg p-4 w-64 flex flex-col gap-2">
 			{/* Image */}
 			<Link
 				href={link || github || "#"}

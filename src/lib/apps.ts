@@ -1,8 +1,8 @@
 import ComingSoon from "@/components/apps/ComingSoon";
 import Doodleboard from "@/components/apps/Doodleboard";
 import Home from "@/components/apps/Home";
-import Projects from "@/components/apps/Projects";
 import Paint from "@/components/apps/Paint";
+import Projects from "@/components/apps/Projects";
 
 export const APPS = {
 	home: {
@@ -11,6 +11,7 @@ export const APPS = {
 		component: Home,
 		initialPosition: { x: 350, y: 50 },
 		initialSize: { w: 960, h: 540 },
+		singleton: true,
 	},
 	projects: {
 		name: "Projects",
@@ -18,6 +19,7 @@ export const APPS = {
 		component: Projects,
 		initialPosition: { x: 100, y: 100 },
 		initialSize: { w: 960, h: 540 },
+		singleton: true,
 	},
 	videos: {
 		name: "Videos",
@@ -25,6 +27,7 @@ export const APPS = {
 		component: ComingSoon,
 		initialPosition: { x: 200, y: 200 },
 		initialSize: { w: 960, h: 540 },
+		singleton: true,
 	},
 	art: {
 		name: "Art",
@@ -32,6 +35,7 @@ export const APPS = {
 		component: ComingSoon,
 		initialPosition: { x: 500, y: 150 },
 		initialSize: { w: 960, h: 540 },
+		singleton: true,
 	},
 	doodleboard: {
 		name: "Doodleboard",
@@ -39,6 +43,7 @@ export const APPS = {
 		component: Doodleboard,
 		initialPosition: { x: 300, y: 100 },
 		initialSize: { w: 960, h: 540 },
+		singleton: true,
 	},
 	paint: {
 		name: "Paint",
@@ -46,6 +51,7 @@ export const APPS = {
 		component: Paint,
 		initialPosition: { x: 500, y: 0 },
 		initialSize: { w: 600, h: 650 },
+		singleton: true,
 	},
 } as const satisfies Record<AppId, AppMeta>;
 

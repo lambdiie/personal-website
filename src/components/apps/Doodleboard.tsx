@@ -3,9 +3,9 @@
 import { LoaderCircle } from "lucide-react";
 import Image from "next/image";
 import { useEffect, useState } from "react";
+import Button from "@/components/ui/Button";
 import CenteredComponent from "@/components/ui/CenteredComponent";
 import FadeIn from "@/components/ui/FadeIn";
-import Button from "@/components/ui/Button";
 import { useWindowStore } from "@/store/window-store";
 
 type Response = {

@@ -35,7 +35,7 @@ export const useWindowStore = create<WindowStore>((set, get) => {
 				(window) => window.appMeta.name === appMeta.name,
 			);
 
-			if (existingWindow) {
+			if (existingWindow?.appMeta.singleton) {
 				focus(existingWindow.id);
 				return;
 			}
