@@ -1,7 +1,9 @@
+import CenteredComponent from "@/components/ui/CenteredComponent";
+
 export default function ComingSoon() {
 	return (
-		<div className="font-pixel bg-white w-full min-h-full flex items-center justify-center text-2xl">
+		<CenteredComponent>
 			<p>Coming Soon!</p>
-		</div>
+		</CenteredComponent>
 	);
 }

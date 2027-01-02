@@ -15,6 +15,13 @@
 			"binding": "WORKER_SELF_REFERENCE",
 			"service": "lambdiie"
 		}
+	],
+	"d1_databases": [
+		{
+			"binding": "DB",
+			"database_name": "personal-website",
+			"database_id": "5ddbbab5-5222-4d4c-9482-e8641de8d727"
+		}
 	]
 	// "images": {
 	// 	// Enable image optimization

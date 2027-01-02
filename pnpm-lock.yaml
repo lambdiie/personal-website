@@ -197,6 +197,9 @@ importers:
       next:
         specifier: ^16.4.6
         version: 16.5.3(@types/node@26.6.11)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)
+      q-floodfill:
+        specifier: ^1.3.1
+        version: 1.3.1
       react:
         specifier: 19.3.1
         version: 19.3.1
@@ -2301,6 +2304,9 @@ packages:
   proxy-addr@2.0.8:
     resolution: {integrity: sha512-5nnx0yGyVUcY6t9RnWcARWtwT9F1D8O9rt08htPvnd49W1IgZtmLkhu9WfMzQj1cFxjHIO6connUNVW5k7AVyQ==}
     engines: {node: '>= 0.10'}
+
+  q-floodfill@1.3.1:
+    resolution: {integrity: sha512-jYRhxQBHNsaj6d5nMQbHOeQ/8R0Wbw5QC2dKU2YDowsrAM4Bv28amoMLfqB6btV1eU3ngsWnRnLNc4a2QZIs2g==}
 
   qs@6.17.2:
     resolution: {integrity: sha512-bvpC1/FAyCs9N4zOou5SfKHfyzEnDadNuspMmBKFU7enxU6Mx2DMtDhXavBs2G3SC1SpyDhJkOk5InIIMMEksw==}
@@ -4674,6 +4680,8 @@ snapshots:
     dependencies:
       forwarded: 0.2.0
       ipaddr.js: 1.9.1
+
+  q-floodfill@1.3.1: {}
 
   qs@6.17.2:
     dependencies:

@@ -21,3 +21,14 @@
 body {
 	font-family: Arial, Helvetica, sans-serif;
 }
+
+.selected,
+.hover\:selected:hover {
+	background-color: var(--color-dark-blue);
+	color: white;
+}
+
+.deselected {
+	background-color: var(--color-light-blue);
+	color: var(--color-outline);
+}

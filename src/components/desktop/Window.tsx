@@ -7,10 +7,9 @@ import { useEffect, useRef } from "react";
 import { Rnd } from "react-rnd";
 import { useWindowStore } from "@/store/window-store";
 
-export default function Window({ id, appMeta, zIndex }: WindowProps) {
+export default function Window({ id, appMeta, zIndex, children }: WindowProps) {
 	const windowRef = useRef<Rnd>(null);
 	const isPresent = useIsPresent();
-	const AppComponent = appMeta.component;
 	const close = useWindowStore((state) => state.close);
 	const focus = useWindowStore((state) => state.focus);
 	const selected = useWindowStore((state) => state.selected);
@@ -106,7 +105,7 @@ export default function Window({ id, appMeta, zIndex }: WindowProps) {
 					</div>
 				</div>
 				<div className="relative min-h-0 grow w-full overflow-auto non-draggable cursor-default">
-					<AppComponent />
+					{children}
 					{!isSelected && (
 						<div
 							className="absolute inset-0"
