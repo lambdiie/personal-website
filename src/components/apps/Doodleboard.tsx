@@ -31,7 +31,6 @@ export default function Doodleboard() {
 				}
 
 				const doodles: Response = await res.json();
-				console.log("Fetched doodles:", doodles);
 				if (!doodles.success) {
 					throw new Error(`HTTP error! Status: ${res.status}`);
 				}
@@ -74,16 +73,21 @@ export default function Doodleboard() {
 	return (
 		<div className="font-pixel bg-white w-full p-8 min-h-full">
 			<FadeIn>
-				{doodles.map((doodle) => (
-					<Image
-						key={doodle.id}
-						src={`/api/doodleboard/${doodle.id}`}
-						alt={doodle.username}
-            width={250}
-            height={250}
-            loading="lazy"
-					/>
-				))}
+				{doodles.map((doodle) => {
+					return (
+						<div key={doodle.id} className="flex flex-col items-center">
+							<Image
+								src={`/api/doodleboard/${doodle.id}`}
+								alt={doodle.username}
+								width={200}
+								height={200}
+								loading="lazy"
+								className="border border-outline"
+							/>
+							<p>By: {doodle.username}</p>
+						</div>
+					);
+				})}
 			</FadeIn>
 		</div>
 	);

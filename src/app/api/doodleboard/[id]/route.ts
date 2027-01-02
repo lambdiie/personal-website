@@ -1,21 +1,25 @@
 import { getCloudflareContext } from "@opennextjs/cloudflare";
 import { NextResponse } from "next/server";
 
-export async function GET({ params }: { params: Promise<{ id: string }> }) {
+export async function GET(
+	_request: Request,
+	{ params }: { params: Promise<{ id: string }> },
+) {
 	try {
 		const { env } = getCloudflareContext();
 		const db = env.DB;
 
-    const { id } = await params;
+		const { id } = await params;
 		const row = await db
-			.prepare("SELECT image_data FROM Doodleboard WHERE id = ? AND status = 'approved'")
+			.prepare(
+				"SELECT image_data FROM Doodleboard WHERE id = ? AND status = 'approved'",
+			)
 			.bind(id)
-			.first<{ image: ArrayBuffer }>();
+			.first<{ image_data: ArrayBuffer }>();
 
-		if (!row) return NextResponse.json({ error: "Not found" }, { status: 404 });
+		if (!row?.image_data) return NextResponse.json({ error: "Image not found" }, { status: 404 });
 
-		const bytes = row.image;
-    
+		const bytes = new Uint8Array(row.image_data);
 		return new NextResponse(bytes, {
 			headers: {
 				"Content-Type": "image/webp",

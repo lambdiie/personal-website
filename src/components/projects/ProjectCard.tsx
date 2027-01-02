@@ -1,4 +1,3 @@
-import * as motion from "motion/react-client";
 import Image from "next/image";
 import Link from "next/link";
 
@@ -20,12 +19,8 @@ export default function ProjectCard({
 	image,
 }: ProjectCardProps) {
 	return (
-		<motion.div
+		<div
 			className="rounded-lg p-4 w-64 flex flex-col gap-2"
-			variants={{
-				hidden: { opacity: 0, y: 15 },
-				visible: { opacity: 1, y: 0, transition: { duration: 0.3 } },
-			}}
 		>
 			{/* Image */}
 			<Link
@@ -96,6 +91,6 @@ export default function ProjectCard({
 					</li>
 				))}
 			</ul>
-		</motion.div>
+		</div>
 	);
 }
