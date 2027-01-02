@@ -1,4 +1,5 @@
 import ComingSoon from "@/components/apps/ComingSoon";
+import Doodleboard from "@/components/apps/Doodleboard";
 import Home from "@/components/apps/Home";
 import Projects from "@/components/apps/Projects";
 import CanvasDraw from "@/components/doodleboard/CanvasDraw";
@@ -35,9 +36,16 @@ export const APPS = {
 	doodleboard: {
 		name: "Doodleboard",
 		icon: "/icons/notepad.webp",
+		component: Doodleboard,
+		initialPosition: { x: 300, y: 100 },
+		initialSize: { w: 960, h: 540 },
+	},
+	paint: {
+		name: "Paint",
+		icon: "/icons/links.webp",
 		component: CanvasDraw,
-		initialPosition: { x: 500, y: 50 },
-		initialSize: { w: 800, h: 650 },
+		initialPosition: { x: 500, y: 0 },
+		initialSize: { w: 600, h: 650 },
 	},
 } as const satisfies Record<AppId, AppMeta>;
 

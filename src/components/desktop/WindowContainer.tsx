@@ -9,9 +9,15 @@ export default function WindowContainer() {
 
 	return (
 		<AnimatePresence>
-			{Object.values(windows).map((window) => (
-				<Window key={window.id} {...window} />
-			))}
+			{Object.values(windows).map((window) => {
+				const AppComponent = window.appMeta.component;
+
+				return (
+					<Window key={window.id} {...window}>
+						<AppComponent />
+					</Window>
+				);
+			})}
 		</AnimatePresence>
 	);
 }

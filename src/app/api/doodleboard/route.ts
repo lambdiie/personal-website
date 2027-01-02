@@ -30,22 +30,29 @@ export async function POST(request: NextRequest) {
 			result,
 		});
 	} catch (error) {
-		if (error instanceof Response) {
-			const status = error.status;
-			const bodyText = await error.text();
+		return NextResponse.json(
+			{ error: `Failed to insert into doodleboard: ${error}` },
+			{ status: 500 },
+		);
+	}
+}
 
-			return NextResponse.json(
-				{
-					error: `Failed to insert into doodleboard: HTTP ${status}: ${bodyText}`,
-				},
-				{ status: error.status },
-			);
-		} else {
-			// Handle network errors (e.g., offline, DNS failure)
-			return NextResponse.json(
-				{ error: `Failed to insert into doodleboard: ${error}` },
-				{ status: 400 },
-			);
-		}
+export async function GET() {
+	try {
+		const { env } = getCloudflareContext();
+		const db = env.DB;
+
+		const result = await db
+			.prepare(
+				"SELECT id, username FROM Doodleboard WHERE status='approved' ORDER BY created_at DESC",
+			)
+			.all();
+
+		return NextResponse.json(result);
+	} catch (error) {
+		return NextResponse.json(
+			{ error: `Failed to get doodleboard results: ${error}` },
+			{ status: 500 },
+		);
 	}
 }
