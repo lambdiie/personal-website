@@ -7,7 +7,7 @@ import useCanvasKeyPress from "@/components/doodleboard/canvas-key-press";
 import { useCanvasHistory } from "@/components/doodleboard/history";
 import Button from "@/components/ui/Button";
 
-export default function CanvasDraw() {
+export default function Paint() {
 	const canvasRef = useRef<HTMLCanvasElement | null>(null);
 	const [tool, setTool] = useState<CanvasTool>("pen");
 	const [color, setColor] = useState("#000000");

@@ -5,6 +5,8 @@ import Image from "next/image";
 import { useEffect, useState } from "react";
 import CenteredComponent from "@/components/ui/CenteredComponent";
 import FadeIn from "@/components/ui/FadeIn";
+import Button from "@/components/ui/Button";
+import { useWindowStore } from "@/store/window-store";
 
 type Response = {
 	success: boolean;
@@ -21,6 +23,8 @@ export default function Doodleboard() {
 	const [doodles, setDoodles] = useState<Doodle[] | null>(null);
 	const [isLoading, setIsLoading] = useState<boolean>(true);
 	const [isError, setIsError] = useState<boolean>(false);
+
+	const open = useWindowStore((state) => state.open);
 
 	useEffect(() => {
 		const fetchDoodles = async () => {
@@ -71,7 +75,14 @@ export default function Doodleboard() {
 	}
 
 	return (
-		<div className="font-pixel bg-white w-full p-8 min-h-full">
+		<div className="font-pixel bg-white w-full p-8 min-h-full flex flex-col items-center gap-8">
+			<Button
+				onClick={() => {
+					open("paint");
+				}}
+			>
+				Create Doodle
+			</Button>
 			<FadeIn>
 				{doodles.map((doodle) => {
 					return (

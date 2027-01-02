@@ -2,7 +2,7 @@ import ComingSoon from "@/components/apps/ComingSoon";
 import Doodleboard from "@/components/apps/Doodleboard";
 import Home from "@/components/apps/Home";
 import Projects from "@/components/apps/Projects";
-import CanvasDraw from "@/components/doodleboard/CanvasDraw";
+import Paint from "@/components/apps/Paint";
 
 export const APPS = {
 	home: {
@@ -43,7 +43,7 @@ export const APPS = {
 	paint: {
 		name: "Paint",
 		icon: "/icons/links.webp",
-		component: CanvasDraw,
+		component: Paint,
 		initialPosition: { x: 500, y: 0 },
 		initialSize: { w: 600, h: 650 },
 	},
